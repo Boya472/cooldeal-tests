@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "tasks": [
+        {
+            "label": "Run Flake8",
+            "type": "shell",
+            "command": "flake8",
+            "problemMatcher": ["$flake8"]
+        },
+        {
+            "label": "Run Black",
+            "type": "shell",
+            "command": "black .",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Isort",
+            "type": "shell",
+            "command": "isort .",
+            "problemMatcher": []
+        }
+    ]
+}

@@ -7,6 +7,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from cinetpay_sdk.s_d_k import Cinetpay
 from cities_light.models import City
+import os
 
 from django.contrib import messages
 from .models import Produit, Favorite, Etablissement, CategorieProduit
@@ -140,7 +141,7 @@ def post_paiement_details(request):
                 commande.id_paiment = transaction_id
                 commande.transaction_id = transaction_id
                 commande.api_response_id = 'api_response_id'
-                commande.payment_token = 'payment_token'
+                commande.payment_token = os.getenv('PAYMENT_TOKEN', 'default_token')
                 commande.prix_total = panier.total_with_coupon
                 commande.save()
 
